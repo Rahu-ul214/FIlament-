@@ -33,9 +33,7 @@ export function useInventory() {
   };
 
   const addItems = async (items: Omit<InventoryItem, 'id'>[]) => {
-    for (const item of items) {
-      await addItem(item);
-    }
+    await Promise.all(items.map((item) => addItem(item)));
   };
 
   const updateItem = async (id: string, updates: Partial<InventoryItem>) => {
@@ -49,9 +47,7 @@ export function useInventory() {
   };
 
   const deleteItems = async (ids: string[]) => {
-    for (const id of ids) {
-      await deleteItem(id);
-    }
+    await Promise.all(ids.map((id) => deleteItem(id)));
   };
 
   return { items, loading, addItem, addItems, updateItem, deleteItem, deleteItems };
