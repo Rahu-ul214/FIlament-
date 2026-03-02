@@ -1,0 +1,16 @@
+{
+  "name": "SpoolVault",
+  "short_name": "SpoolVault",
+  "description": "Lindner Filament Inventory",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
