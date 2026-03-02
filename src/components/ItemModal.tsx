@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import type { InventoryItem, Material, ItemType, AISource } from '../types';
 
 const MATERIALS: Material[] = ['PLA', 'PETG', 'ABS', 'TPU', 'Nylon', 'ASA', 'PC'];
@@ -24,33 +24,35 @@ const defaultForm = {
   batchQty: 1,
 };
 
-export function ItemModal({ item, prefill, currentUser, onSave, onDelete, onClose }: Props) {
-  const [form, setForm] = useState({ ...defaultForm });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+function buildInitialForm(item?: InventoryItem | null, prefill?: Partial<InventoryItem>) {
+  if (item) {
+    return {
+      type: item.type,
+      brand: item.brand,
+      material: item.material,
+      color: item.color,
+      weightGrams: item.weightGrams,
+      serial: item.serial,
+      diameter: item.diameter ?? 1.75,
+      remainingPct: item.remainingPct ?? 100,
+      batchQty: 1,
+    };
+  }
+  if (prefill) {
+    return {
+      ...defaultForm,
+      ...prefill,
+      diameter: prefill.diameter ?? 1.75,
+      remainingPct: prefill.remainingPct ?? 100,
+      batchQty: 1,
+    };
+  }
+  return { ...defaultForm };
+}
 
-  useEffect(() => {
-    if (item) {
-      setForm({
-        type: item.type,
-        brand: item.brand,
-        material: item.material,
-        color: item.color,
-        weightGrams: item.weightGrams,
-        serial: item.serial,
-        diameter: item.diameter ?? 1.75,
-        remainingPct: item.remainingPct ?? 100,
-        batchQty: 1,
-      });
-    } else if (prefill) {
-      setForm((prev) => ({
-        ...prev,
-        ...prefill,
-        diameter: prefill.diameter ?? 1.75,
-        remainingPct: prefill.remainingPct ?? 100,
-        batchQty: 1,
-      }));
-    }
-  }, [item, prefill]);
+export function ItemModal({ item, prefill, currentUser, onSave, onDelete, onClose }: Props) {
+  const [form, setForm] = useState(() => buildInitialForm(item, prefill));
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const value = e.target.type === 'number' ? Number(e.target.value) : e.target.value;
