@@ -1,4 +1,4 @@
-# SpoolVault – Lindner Filament Inventory
+# SpoolVault – Filament Inventory
 
 A mobile-first PWA for managing 3D printing filament inventory with Firebase real-time sync, barcode scanning, and optional AI label capture.
 
